@@ -27,19 +27,25 @@ class Accounts:
 def main():
     account_num = account_number(accounts)
     action = action_type()
-    if action == "3":
+
+    if action == "4":
         sys.exit()
-    amount = _amount(accounts, account_num,action)
-    account = Accounts(amount,account_num)
-    if action == "1":
-        account.deposit()
-    if action == "2" :
-        account.withdraw()
-    if input("Do you want a recipet? (y/n)").strip().lower() == "y":
-        with open("accounts.json")as file:
-            print(accounts[account_num]["balance"])
+    if action == "3":
+        print(accounts[account_num]["balance"])
+
     else:
-        print("thank you for choosing our bank")
+        amount = _amount(accounts,account_num,action)
+        account = Accounts(amount,account_num)
+        if action == "1":
+            account.deposit()
+        elif action == "2" :
+            account.withdraw()
+        if input("Do you want a recipet? (y/n)").strip().lower() == "y":
+            with open("accounts.json")as file:
+                print(accounts[account_num]["balance"])
+        else:
+            print("thank you for choosing our bank")
+    
 
 
 

@@ -1,7 +1,7 @@
 def action_type():
     while True:
-        action =  input("what would you like to do?\n 1. Deposit\n 2.Withdraw\n 3.exit\n >")
-        if action not in ["1","2","3"]:
+        action =  input("what would you like to do?\n 1. Deposit\n 2. Withdraw\n 3. Cheak Balance\n 4. Exit\n >")
+        if action not in ["1","2","3","4"]:
             print ("select a valid number")
         return action
 
