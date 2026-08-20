@@ -1,3 +1,5 @@
+import sys
+
 def action_type():
     while True:
         action =  input("what would you like to do?\n 1. Deposit\n 2. Withdraw\n 3. Cheak Balance\n 4. Exit\n >")
@@ -18,8 +20,11 @@ def _amount(accounts,account_num,action):
         amount =  int(input("enter the amount: "))
         if amount <= 0 :
             print("please enter a valid ammount")
-            continue
         elif action == "2" and accounts[account_num]["balance"] < amount:
-            print("you dont have sufficient balance")
-            continue
+            print("You dont have sufficient balance")
+            action_1 = input("Would you like to try again? (y/n)?").strip().lower()
+            if action_1 in ("y", "yes"):
+                continue
+            print("Tranaction cancelled\nReason: INSUFFICENT BALANCE")
+            sys.exit()
         return amount

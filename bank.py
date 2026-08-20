@@ -15,6 +15,7 @@ class Accounts:
 
         if accounts[self.account_num]["balance"] < self.amount:
             print("You dont have sufficient funds.\n Please try again")
+            return  
         accounts[self.account_num]["balance"]-= self.amount
         with open("accounts.json","w")as file:
             json.dump(accounts, file, indent = 2)
@@ -31,7 +32,7 @@ def main():
     if action == "4":
         sys.exit()
     if action == "3":
-        print(accounts[account_num]["balance"])
+        print("Your balance is",accounts[account_num]["balance"])
 
     else:
         amount = _amount(accounts,account_num,action)
@@ -42,10 +43,10 @@ def main():
             account.withdraw()
         if input("Do you want a recipet? (y/n)").strip().lower() == "y":
             with open("accounts.json")as file:
-                print(accounts[account_num]["balance"])
-        else:
-            print("thank you for choosing our bank")
-    
+                print("Your current balance is ",accounts[account_num]["balance"])
+
+
+print("thank you for choosing our bank")
 
 
 
