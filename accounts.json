@@ -1,10 +1,10 @@
-{
+e{
   "001": {
     "name": "sam man",
-    "balance": 1100
+    "balance": 700
   },
   "002": {
     "name": "amigo",
-    "balance": 600
+    "balance": 1200
   }
 }
