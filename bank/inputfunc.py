@@ -7,21 +7,21 @@ def action_type():
             print ("select a valid number")
         return action
 
-def account_number(accounts):
+def account_number(action):
     while True:
         account_no = input("Account number:")
-        if account_no not in accounts:
+        if account_no not in action:
             print ("enter a valid account number")
             continue
         return account_no
         
-def _amount(accounts,account_num,action):
+def _amount(action,account_num):
     while True:
         amount =  int(input("Enter amount: "))
 
         if amount <= 0 :
             print("Enter valid ammount")
-        elif action == "2" and accounts[account_num]["balance"] < amount:
+        elif action == "2" and action[account_num]["balance"] < amount:
             print("You dont have sufficient balance")
             action_1 = input("Would you like to try again? (y/n)?").strip().lower()
             if action_1 in ("y", "yes"):
@@ -30,10 +30,10 @@ def _amount(accounts,account_num,action):
             sys.exit()
         return amount
 
-def transfer_func(accounts,account_num):
+def transfer_func(action,account_num):
     while True:
         trans_accnum = input("Transfer Account Number:")
-        if trans_accnum not in accounts:
+        if trans_accnum not in action:
             print("Account Number Dosent Exist")
             user_input = input("Would you like to try again? (y/n)?")
             if user_input in ("y", "yes"):
@@ -45,7 +45,7 @@ def transfer_func(accounts,account_num):
         amount = int(input("Enter Amount: "))
         if amount <= 0:
             print("Enter Valid Amount")
-        elif accounts[account_num]["balance"] < amount:
+        elif action[account_num]["balance"] < amount:
             print("Insufficient Balance")
             user_input = input("Would you like to try again? (y/n)?")
             if user_input in ("y", "yes"):
